@@ -47,5 +47,8 @@ $router->get('/logout', 'AuthController@logout');
 $router->get('/submit', 'SubmissionController@showForm');
 $router->post('/submit', 'SubmissionController@store');
 $router->get('/submissions', 'SubmissionController@index');
+$router->get('/submissions/edit', 'SubmissionController@edit');
+$router->post('/submissions/update', 'SubmissionController@update');
+$router->post('/submissions/delete', 'SubmissionController@destroy');
 
 $router->dispatch($_SERVER['REQUEST_URI'] ?? '/', $_SERVER['REQUEST_METHOD'] ?? 'GET');

@@ -120,7 +120,7 @@ $(function () {
 
     $form.on('submit', function (e) {
         e.preventDefault();
-        const emailVal = $.trim($email.val());
+        const emailVal = String($email.val() || '').trim();
         const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
 
         if (!isValid) {
@@ -129,7 +129,7 @@ $(function () {
             return;
         }
 
-        $status.removeClass('error').addClass('success').text('Rahmat! Asadbek tez orada siz bilan bog‘lanadi.');
+        $status.removeClass('error').addClass('success').text('Xabaringiz yuborildi.');
         this.reset();
     });
 

@@ -1,3 +1,6 @@
+<?php
+$assetBasePath = rtrim(dirname($_SERVER['SCRIPT_NAME'] ?? ''), '/\\');
+?>
 <!DOCTYPE html>
 <html lang="uz">
 
@@ -12,7 +15,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Poppins:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="<?= htmlspecialchars($assetBasePath, ENT_QUOTES, 'UTF-8') ?>/css/style.css">
 </head>
 
 <body>
@@ -536,7 +539,7 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/jquery@4.1.0/dist/jquery.min.js"></script>
-    <script src="../js/script.js"></script>
+    <script src="<?= htmlspecialchars($assetBasePath, ENT_QUOTES, 'UTF-8') ?>/js/script.js"></script>
 </body>
 
 </html>
